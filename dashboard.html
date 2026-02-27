@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>ผลงานของฉัน</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">ระบบส่งงาน</div>
+            <nav class="nav-actions">
+                <a href="/add" class="btn btn-primary">+ เพิ่มผลงาน</a>
+                <a href="/logout" class="btn btn-secondary">ออกจากระบบ</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-header">
+            <h1>ผลงานของฉัน</h1>
+            <p class="subtitle">จัดการและดูผลงานที่คุณส่งแล้ว</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <div class="alert alert-success">
+            {% for msg in messages %}
+            <span>{{ msg }}</span>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <div class="works-grid">
+            {% if works|length == 0 %}
+            <div class="empty-state">
+                <div class="empty-icon">📝</div>
+                <h3>ยังไม่มีผลงาน</h3>
+                <p>คลิก "เพิ่มผลงาน" เพื่อเริ่มส่งผลงานของคุณ</p>
+            </div>
+            {% else %}
+            {% for work in works %}
+            <article class="work-card">
+                <div class="card-image">
+                    {% if work[3] %}
+                        <img src="/static/uploads/{{ work[3] }}" alt="{{ work[1] }}">
+                    {% else %}
+                        <div class="no-image">📋</div>
+                    {% endif %}
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">{{ work[1] }}</h3>
+                    <p class="card-description">{{ work[2] }}</p>
+                </div>
+                <div class="card-actions">
+                    <a href="/edit/{{ work[0] }}" class="btn-action btn-edit" title="แก้ไข">
+                        <span>✏️</span> แก้ไข
+                    </a>
+                    <form method="POST" action="/delete/{{ work[0] }}" class="delete-form" onsubmit="return confirm('คุณแน่ใจหรือไม่ว่าจะลบผลงานนี้?');">
+                        <button type="submit" class="btn-action btn-delete" title="ลบ">
+                            <span>🗑️</span> ลบ
+                        </button>
+                    </form>
+                </div>
+            </article>
+            {% endfor %}
+            {% endif %}
+        </div>
+    </main>
+
+    <footer class="footer">© 2026 ระบบส่งงาน</footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>เข้าสู่ระบบ | ระบบส่งงาน</title>
+     
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+    
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-left">
+                <div class="brand-section">
+                    <div class="logo-container">
+                        
+                        <img src="/static/uploads/po.png" alt="Logo" class="logo-image" width="130">
+                    </div>
+                    <h1 class="brand-title">ระบบส่งงาน</h1>
+                    <p class="brand-subtitle">สาขาคอมพิวเตอร์ธุรกิจดิจิทัล</p>
+                </div>
+                <div class="illustration"></div>
+            </div>
+
+            <div class="login-right">
+                <div class="form-header">
+                    <h2>เข้าสู่ระบบ</h2>
+                    <p class="form-subtitle">ใช้ชื่อผู้ใช้และรหัสผ่านของคุณ</p>
+                </div>
+
+                {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                <div class="alert alert-danger">
+                    {% for msg in messages %}
+                    <span>{{ msg }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% endwith %}
+
+                <form method="POST" class="login-form">
+                    <div class="form-group">
+                        <label for="username">
+                            <span class="label-text">ชื่อผู้ใช้</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <input id="username" type="text" name="username" placeholder="กรอกชื่อผู้ใช้ของคุณ" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">
+                            <span class="label-text">รหัสผ่าน</span>
+                        </label>
+                        <div class="input-wrapper">
+                            <input id="password" type="password" name="password" placeholder="กรอกรหัสผ่านของคุณ" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-login">
+                        <span>เข้าสู่ระบบ</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+                </form>
+
+                <div class="login-footer">
+                    <p>ยังไม่มีบัญชี? <a href="/register" class="register-link">สมัครสมาชิกเลย</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

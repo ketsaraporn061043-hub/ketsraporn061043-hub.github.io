@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>หน้าหลัก | ผลงานนักเรียน</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+    <meta name="theme-color" content="#ffffff">
+</head>
+<body>
+    <header class="topbar">
+        <div class="container">
+            <div class="brand">ระบบส่งงาน</div>
+            <nav class="nav">
+                {% if user %}
+                    <a class="btn" href="/dashboard">ผลงานของฉัน</a>
+                    <a class="btn ghost" href="/logout">ออกจากระบบ</a>
+                {% else %}
+                    <a class="btn" href="/login">เข้าสู่ระบบ</a>
+                    <a class="btn ghost" href="/register">สมัครสมาชิก</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div>
+                <h1>ผลงานนักเรียน</h1>
+                <p class="lead">รวมผลงานจากนิสิต/นักเรียน — แบ่งปัน แลกเปลี่ยน และติดตามผล</p>
+            </div>
+        </section>
+
+        <section class="grid">
+            {% if works|length == 0 %}
+            <div class="empty">ยังไม่มีผลงานในระบบ</div>
+            {% endif %}
+
+            {% for work in works %}
+            <article class="card">
+                <div class="thumb">
+                    {% if work.file %}
+                    <img src="{{ url_for('static', filename='uploads/' ~ work.file) }}" alt="{{ work.title }}">
+                    {% else %}
+                    <div class="no-thumb">ไม่มีรูปภาพ</div>
+                    {% endif %}
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">{{ work.title }}</h3>
+                    <p class="card-meta">ส่งโดย {{ work.username }}</p>
+                    <p class="card-desc">{{ work.description }}</p>
+                </div>
+            </article>
+            {% endfor %}
+        </section>
+    </main>
+
+    <footer class="footer">© <span id="year"></span> สถาบันของคุณ</footer>
+
+    <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
